@@ -13,6 +13,28 @@
 
 ---
 
+## 0.1. RESUMO DA RODADA DE 2026-11-27 (DIVERGÊNCIA DE HASH NA VPS)
+
+A divergência recorrente de SHA-256 na VPS (stream.js servido com
+`b634d9db...` contra `bc1f5732...` registrado no manifesto
+VERIFICACAO_ARTEFATOS.md) foi diagnosticada como **BUILD DE PRÉVIA
+DESATUALIZADO** no momento do download do operador — NÃO é CRLF/LF, BOM nem
+trailing newline: o pipeline de build/serve do Vite não reescreve os bytes de
+`public/docs/`. O workspace (`docs/`), o espelho (`public/docs/`) e o manifesto
+já estão alinhados nos mesmos bytes e hashes reais.
+
+Procedimento obrigatório antes de conferir hashes na VPS:
+
+1. Confirme na aba "Fase 1 — Entregáveis" da prévia que o commit exibido é o
+   mais recente (stream.js `bc1f5732...f062`, testar-fase1-vps.sh
+   `44063fbc...1a23`).
+2. Use o botão "Recalcular hashes" da própria página (Web Crypto) — ele busca
+   os bytes reais servidos em `<origem>/docs/...` naquele instante.
+3. Só então baixe os artefatos na VPS e compare com `sha256sum`. Se divergir,
+   o build da prévia está desatualizado: refaça o download após o novo build.
+
+---
+
 ## 1. OBJETIVO E PRINCÍPIO DE NÃO INVASÃO
 
 O operador da VPS perguntou: _"como posso testar na VPS antes de oficializarmos?"_

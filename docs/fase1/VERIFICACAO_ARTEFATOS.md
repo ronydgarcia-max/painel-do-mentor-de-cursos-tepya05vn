@@ -83,6 +83,38 @@ auditoria de 2026-11-01. A verificação canônica passou a ser a dupla acima; s
 qualquer arquivo for reeditado no workspace, a tabela viva (navegador × VPS)
 é quem detecta a divergência.
 
+## 0.2. DIAGNÓSTICO DA DIVERGÊNCIA DE HASH NA VPS (2026-11-27)
+
+Sintoma recorrente relatado pelo operador: stream.js baixado da prévia chega à
+VPS com SHA-256 `b634d9db...`, divergindo de `bc1f5732...` registrado aqui.
+Causa confirmada por inspeção da URL servida e do workspace: NÃO é normalização
+de quebras de linha (CRLF/LF), BOM ou trailing newline no pipeline de
+build/serve do Vite — o conteúdo funcional servido já contém a normalização do
+middleware auth (`const auth = typeof authModule === 'function' ? authModule :
+authModule.auth || authModule`), o guard READ_ONLY_TEST e o fallback restrito à
+aula 27. A causa foi o OPERADOR BAIXAR DE UM BUILD DE PRÉVIA DESATUALIZADO: a
+URL da prévia só reflete a versão commitada depois que o build publicou o
+commit mais recente.
+
+Procedimento obrigatório antes de conferir hashes na VPS:
+
+1. Abra a prévia no navegador e confira na aba "Fase 1 — Entregáveis" se o
+   número de versão exibido corresponde ao commit mais recente do workspace
+   (atual: v0.0.30, stream.js `bc1f5732...`).
+2. Use o botão "Recalcular hashes" da própria página (Web Crypto) — ele busca
+   os bytes REAIS servidos em `<origem>/docs/...` naquele instante.
+3. Só então baixe os artefatos na VPS e compare com `sha256sum`. Se divergir,
+   o build da prévia está desatualizado — refaça o download após o novo build,
+   não "sincronize" hashes no workspace: a prévia é a ORIGEM CANÔNICA e o
+   workspace já está correto.
+
+Este documento e `TESTE_PRE_HOMOLOGACAO_VPS.md` já registram o hash real
+`bc1f5732b6289522591b46bf639b8079e133bda736264f63b9f3c1f96c1fb062` para
+`docs/fase1/stream.js`, calculado sobre bytes reais (verificação local), e
+`44063fbc1735a29be6058f9fc2994086ad377f0a8f81e370a2f4da898e4f1a23` para
+`docs/operacoes/testar-fase1-vps.sh`. Os valores antigos `b634d9db`,
+`2be71f49` e `6caf954f` estão obsoletos e NÃO devem ser restaurados.
+
 ## 1. MANIFESTO CRIPTOGRÁFICO SHA-256 DOS ARTEFATOS DA FASE 1 (REGISTRO DA AUDITORIA 2026-11-01)
 
 O operador da VPS exige as somas de verificação SHA-256 completas dos arquivos oficiais da Fase 1 antes de qualquer transferência ou homologação na VPS. Os valores abaixo foram registrados na auditoria de 2026-11-01 e são mantidos como referência histórica; a verificação VIVA é a dupla da seção 0.1 (VPS × navegador), executada a cada instalação:
@@ -137,10 +169,10 @@ node -e "const fs = require('fs'), crypto = require('crypto'); ['docs/fase1/stre
 
 ## 2. VALIDAÇÃO PONTO A PONTO DOS 27 ITENS PRÉ-HOMOLOGAÇÃO
 
-Abaixo está o registro sistemático de veredito e evidência textual (arquivo e linha) para cada um dos 27 itens contratuais requeridos pelo operador:
+Abaixo está o registro sistemático de veredito e evidência textual (arquivo e linha) para cada um dos 27 itens contratuais requeridos pelo operador. As linhas com pipes internos (`LOCAL_VIDEO_DIR || '/app/videos'` e `isNaN(aulaId) || aulaId <= 0`) foram escapadas com `\|` nesta rodada (2026-11-27) para manter a tabela Markdown íntegra byte-idêntica em `docs/` e `public/docs/`:
 
 |   #    | Item Requerido pelo Operador                                           |      Veredito      | Evidência (Arquivo + Linhas)                                                             | Detalhamento Técnico e Observações                                                                                                                                                                                                    |
-| :----: | :--------------------------------------------------------------------- | :----------------: | :--------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --- | ------------------------------------------------------------------------------------------------ |
+| :----: | :--------------------------------------------------------------------- | :----------------: | :--------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **1**  | **`node --check` no stream.js**                                        |       **OK**       | `docs/fase1/stream.js`<br>Linhas 1-263                                                   | Comando `node --check docs/fase1/stream.js` executado: saída silenciosa (exit code 0). Zero erros sintáticos; compatível com Node v20.20.2 LTS. Inclui guard READ_ONLY_TEST=true ativo em teste e no-op em produção.                  |
 | **2**  | **Estrutura do HTML**                                                  |       **OK**       | `docs/fase1/NOVO_PAINEL/painel-mentor.html`<br>Linhas 1-1941                             | Marcação HTML5 válida (`<!doctype html>`), tags semânticas fechadas, layout responsivo desktop/mobile, IIFE com `'use strict'`, sem dependência de build step.                                                                        |
 | **3**  | **Importações usadas pelo stream.js**                                  |       **OK**       | `docs/fase1/stream.js`<br>Linhas 15-20                                                   | Usa módulos padrão do Node (`path`, `fs`) e do projeto (`express`, `../database/db`, `../middleware/auth`). Sem dependências externas inexistentes.                                                                                   |
@@ -152,11 +184,11 @@ Abaixo está o registro sistemático de veredito e evidência textual (arquivo e
 | **9**  | **Rejeição de usuário sem permissão**                                  |       **OK**       | `docs/fase1/stream.js`<br>Linhas 126-130                                                 | Se `authQuery.rows.length === 0`, responde imediatamente `HTTP 403 Forbidden` com `{ error: 'Acesso negado: você não está matriculado neste curso nem é o mentor proprietário.' }`.                                                   |
 | **10** | **video_path**                                                         |       **OK**       | `docs/fase1/stream.js`<br>Linhas 94-99, 135                                              | Consulta `video_path` diretamente de `aulas WHERE id = $1` e envia o caminho para resolução segura.                                                                                                                                   |
 | **11** | **video_type**                                                         |       **OK**       | `docs/fase1/stream.js`<br>Linhas 95, 135, 151-161                                        | Valida `aula.video_type === 'local'`. Se for outro tipo (`youtube`, `onedrive`, `upload`), instrui o cliente via erro 400 sem tentar abrir arquivo local.                                                                             |
-| **12** | **Caminho dentro de /app/videos**                                      |       **OK**       | `docs/fase1/stream.js`<br>Linhas 26, 56-63                                               | `BASE_VIDEOS_DIR` configurado em `process.env.LOCAL_VIDEO_DIR                                                                                                                                                                         |     | '/app/videos'`. A barreira `resolved.startsWith(baseComSeparador)` garante confinamento estrito. |
+| **12** | **Caminho dentro de /app/videos**                                      |       **OK**       | `docs/fase1/stream.js`<br>Linhas 26, 56-63                                               | `BASE_VIDEOS_DIR` configurado em `process.env.LOCAL_VIDEO_DIR \| '/app/videos'`. A barreira `resolved.startsWith(baseComSeparador)` garante confinamento estrito.                                                                     |
 | **13** | **Proteção contra path traversal**                                     |       **OK**       | `docs/fase1/stream.js`<br>Linhas 40-73                                                   | Sanitização de barras, regex `^[0-9]+\/[a-zA-Z0-9_\-\.]+\.mp4$`, resolução com `path.resolve` e verificação de prefixo. Bloqueios lançam erro 403 com alerta de segurança no log.                                                     |
 | **14** | **HTTP Range**                                                         |       **OK**       | `docs/fase1/stream.js`<br>Linhas 178-191                                                 | Interpreta `req.headers.range`, calcula `start`/`end`, trata limites inválidos com `HTTP 416` e instancia `fs.createReadStream(videoFilePath, { start, end })`.                                                                       |
 | **15** | **Fallback somente para aula 27 (nunca genérico)**                     |       **OK**       | `docs/fase1/stream.js`<br>Linhas 28-30, 105, 144-162                                     | Condição estrita `else if (aulaId === 27 && FALLBACK_LOCAL_VIDEO_FILES[27])`. Qualquer outra aula sem `video_path` retorna `HTTP 400` com mensagem explicativa e NUNCA reproduz a aula 27.                                            |
-| **16** | **Comparação do ID da aula como número normalizado**                   |       **OK**       | `docs/fase1/stream.js`<br>Linhas 86, 105, 144                                            | `aulaId = parseInt(req.params.aulaId, 10)` com checagem `isNaN(aulaId)                                                                                                                                                                |     | aulaId <= 0` (retorna 400). Comparações usam igualdade estrita (`=== 27`).                       |
+| **16** | **Comparação do ID da aula como número normalizado**                   |       **OK**       | `docs/fase1/stream.js`<br>Linhas 86, 105, 144                                            | `aulaId = parseInt(req.params.aulaId, 10)` com checagem `isNaN(aulaId) \| aulaId <= 0` (retorna 400). Comparações usam igualdade estrita (`=== 27`).                                                                                  |
 | **17** | **Arquivo inexistente**                                                |       **OK**       | `docs/fase1/stream.js`<br>Linhas 165-173                                                 | Checa `!fs.existsSync(videoFilePath)` antes de abrir o stream. Se não existir no disco, retorna `HTTP 404 Not Found` com log de aviso sem derrubar o Node.                                                                            |
 | **18** | **Vídeo local**                                                        |       **OK**       | `docs/fase1/NOVO_PAINEL/painel-mentor.html`<br>Linhas 954-956, 1719-1727                 | Configura `<video id="nativeVideoPlayer">` com `src = '/stream/' + aula.id + '?token=...'`, exibindo badge visual verde "Vídeo Local VPS (/stream/:aulaId com Range)".                                                                |
 | **19** | **YouTube**                                                            |       **OK**       | `docs/fase1/NOVO_PAINEL/painel-mentor.html`<br>Linhas 959-971, 1702-1718                 | Renderiza `<iframe id="youtubeIframe">` apontando para `youtube-nocookie.com/embed/{id}?rel=0` com extração automática de IDs `v=` e `youtu.be/`.                                                                                     |
