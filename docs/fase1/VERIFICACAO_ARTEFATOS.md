@@ -87,7 +87,7 @@ qualquer arquivo for reeditado no workspace, a tabela viva (navegador × VPS)
 
 Sintoma recorrente relatado pelo operador: stream.js baixado da prévia chega à
 VPS com SHA-256 `b634d9db...` (histórico da divergência), divergindo de
-`11509e03...` (hash canônico ATUAL) registrado aqui.
+`46a9662d...` (hash canônico ATUAL) registrado aqui.
 Causa confirmada por inspeção da URL servida e do workspace: NÃO é normalização
 de quebras de linha (CRLF/LF), BOM ou trailing newline no pipeline de
 build/serve do Vite — o conteúdo funcional servido já contém a normalização do
@@ -101,7 +101,7 @@ Procedimento obrigatório antes de conferir hashes na VPS:
 
 1. Abra a prévia no navegador e confira na aba "Fase 1 — Entregáveis" se o
    número de versão exibido corresponde ao commit mais recente do workspace
-   (hash canônico atual: stream.js `11509e03...`).
+   (hash canônico atual: stream.js `46a9662d...`).
 2. Use o botão "Recalcular hashes" da própria página (Web Crypto) — ele busca
    os bytes REAIS servidos em `<origem>/docs/...` naquele instante.
 3. Só então baixe os artefatos na VPS e compare com `sha256sum`. Se divergir,
@@ -110,7 +110,7 @@ Procedimento obrigatório antes de conferir hashes na VPS:
    workspace já está correto.
 
 Este documento e `TESTE_PRE_HOMOLOGACAO_VPS.md` já registram o hash real
-`11509e03b67818a82bcd2476d3c78183582021e1d160341519ceffe0c00a041a` (canônico,
+`46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1` (canônico,
 calculado por oráculo FIPS validado sobre os bytes HTTP do stream.js servido)
 para `docs/fase1/stream.js`, e
 `589accbbf0edda8ab3a229b570a0c8f5351ba9da8c20e9c3c66ec4765786f6cd` para
@@ -129,7 +129,7 @@ O operador da VPS exige as somas de verificação SHA-256 completas dos arquivos
 ──────────────────────────────────────────────────────────────────────────────────────────────────
 HASH SHA-256 (auditoria confirmada na VPS)                         ARQUIVO
 ──────────────────────────────────────────────────────────────────────────────────────────────────
-11509e03b67818a82bcd2476d3c78183582021e1d160341519ceffe0c00a041a  docs/fase1/stream.js (com guard READ_ONLY_TEST e normalização auth)
+46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1  docs/fase1/stream.js (com guard READ_ONLY_TEST e normalização auth)
 b9c3c701fd9e2e5bc51b619366b79c0223372fbff854a04aacd3c3f6f34d11d8  docs/fase1/NOVO_PAINEL/painel-mentor.html
 3908e3bb777637df2e6855f2e7ec61891116d041eef56fae0b4a96c21835f7a6  docs/fase1/INTEGRACAO_FASE1.md
 16dfff6134df7caeeace571f004299fde6b27b3aebf0c2cd1772a1c04a011241  docs/fase1/PROPOSTA_PROVAS.md

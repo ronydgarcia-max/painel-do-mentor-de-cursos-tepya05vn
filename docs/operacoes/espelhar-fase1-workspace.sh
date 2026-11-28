@@ -21,7 +21,7 @@ set -euo pipefail
 # Manifesto de integridade (devem bater com docs/fase1/VERIFICACAO_ARTEFATOS.md
 # e com src/lib/manifestHelper.ts do app).
 read -r -d '' MANIFESTO_SHA256 <<'EOF_SHA' || true
-11509e03b67818a82bcd2476d3c78183582021e1d160341519ceffe0c00a041a  docs/fase1/stream.js
+46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1  docs/fase1/stream.js
 b9c3c701fd9e2e5bc51b619366b79c0223372fbff854a04aacd3c3f6f34d11d8  docs/fase1/NOVO_PAINEL/painel-mentor.html
 3908e3bb777637df2e6855f2e7ec61891116d041eef56fae0b4a96c21835f7a6  docs/fase1/INTEGRACAO_FASE1.md
 16dfff6134df7caeeace571f004299fde6b27b3aebf0c2cd1772a1c04a011241  docs/fase1/PROPOSTA_PROVAS.md

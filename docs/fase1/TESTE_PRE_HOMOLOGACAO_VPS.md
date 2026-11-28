@@ -16,7 +16,7 @@
 ## 0.1. RESUMO DA RODADA DE 2026-11-27 (DIVERGÊNCIA DE HASH NA VPS)
 
 A divergência recorrente de SHA-256 na VPS (stream.js servido com
-`b634d9db...` contra `11509e03...` (hash canônico atual) registrado no manifesto
+`b634d9db...` contra `46a9662d...` (hash canônico atual) registrado no manifesto
 VERIFICACAO_ARTEFATOS.md) foi diagnosticada como **BUILD DE PRÉVIA
 DESATUALIZADO** no momento do download do operador — NÃO é CRLF/LF, BOM nem
 trailing newline: o pipeline de build/serve do Vite não reescreve os bytes de
@@ -26,7 +26,7 @@ já estão alinhados nos mesmos bytes e hashes reais.
 Procedimento obrigatório antes de conferir hashes na VPS:
 
 1. Confirme na aba "Fase 1 — Entregáveis" da prévia que o commit exibido é o
-   mais recente (stream.js `11509e03...041a`, testar-fase1-vps.sh
+   mais recente (stream.js `46a9662d...455f1`, testar-fase1-vps.sh
    `589accbb...f6cd`).
 2. Use o botão "Recalcular hashes" da própria página (Web Crypto) — ele busca
    os bytes reais servidos em `<origem>/docs/...` naquele instante.
@@ -166,7 +166,7 @@ Ou execute manualmente os 5 passos:
 
 ```bash
 sha256sum /tmp/fase1_candidatos/src/routes/stream.js
-# Esperado: 11509e03b67818a82bcd2476d3c78183582021e1d160341519ceffe0c00a041a
+# Esperado: 46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1
 
 sha256sum /tmp/fase1_candidatos/src/static/painel-mentor.html
 # Esperado: b9c3c701fd9e2e5bc51b619366b79c0223372fbff854a04aacd3c3f6f34d11d8
