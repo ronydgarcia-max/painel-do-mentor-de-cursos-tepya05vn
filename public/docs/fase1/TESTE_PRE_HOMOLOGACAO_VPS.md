@@ -13,6 +13,28 @@
 
 ---
 
+## 0.1. RESUMO DA RODADA DE 2026-11-27 (DIVERGÊNCIA DE HASH NA VPS)
+
+A divergência recorrente de SHA-256 na VPS (stream.js servido com
+`b634d9db...` contra `11509e03...` (hash canônico atual) registrado no manifesto
+VERIFICACAO_ARTEFATOS.md) foi diagnosticada como **BUILD DE PRÉVIA
+DESATUALIZADO** no momento do download do operador — NÃO é CRLF/LF, BOM nem
+trailing newline: o pipeline de build/serve do Vite não reescreve os bytes de
+`public/docs/`. O workspace (`docs/`), o espelho (`public/docs/`) e o manifesto
+já estão alinhados nos mesmos bytes e hashes reais.
+
+Procedimento obrigatório antes de conferir hashes na VPS:
+
+1. Confirme na aba "Fase 1 — Entregáveis" da prévia que o commit exibido é o
+   mais recente (stream.js `11509e03...041a`, testar-fase1-vps.sh
+   `44063fbc...1a23`).
+2. Use o botão "Recalcular hashes" da própria página (Web Crypto) — ele busca
+   os bytes reais servidos em `<origem>/docs/...` naquele instante.
+3. Só então baixe os artefatos na VPS e compare com `sha256sum`. Se divergir,
+   o build da prévia está desatualizado: refaça o download após o novo build.
+
+---
+
 ## 1. OBJETIVO E PRINCÍPIO DE NÃO INVASÃO
 
 O operador da VPS perguntou: _"como posso testar na VPS antes de oficializarmos?"_
@@ -144,7 +166,7 @@ Ou execute manualmente os 5 passos:
 
 ```bash
 sha256sum /tmp/fase1_candidatos/src/routes/stream.js
-# Esperado: bc1f5732b6289522591b46bf639b8079e133bda736264f63b9f3c1f96c1fb062
+# Esperado: 11509e03b67818a82bcd2476d3c78183582021e1d160341519ceffe0c00a041a
 
 sha256sum /tmp/fase1_candidatos/src/static/painel-mentor.html
 # Esperado: b9c3c701fd9e2e5bc51b619366b79c0223372fbff854a04aacd3c3f6f34d11d8
@@ -198,7 +220,8 @@ O script:
 1. Limpa `/tmp/fase1_teste/` e copia o repositório sem `.git`;
 2. Sobrepõe os candidatos em `/tmp/fase1_teste/src/`;
 3. Cria link simbólico para `node_modules` de produção;
-4. Inicia com `PORT=3334 READ_ONLY_TEST=true node src/server.js > /tmp/fase1_teste_server.log 2>&1 &`.
+4. Detecta automaticamente o ponto de entrada Node.js (via FASE1_ENTRYPOINT, package.json main/scripts.start ou candidatos server.js, src/server.js, etc.) e imprime `[INFO] Ponto de entrada detectado: ...`;
+5. Inicia com `PORT=3334 READ_ONLY_TEST=true node <entrypoint> > /tmp/fase1_teste_server.log 2>&1 &`.
 
 ### Passo B2 — Bateria Automatizada dos 13 Itens
 
@@ -290,7 +313,7 @@ DB_PASSWORD=homolog_secret \
 REDIS_PORT=6380 \
 LOCAL_VIDEO_DIR=/srv/cursos/videos-homologacao \
 READ_ONLY_TEST=false \
-node src/server.js
+node <ponto_de_entrada.js>  # detectado automaticamente pelo script ou FASE1_ENTRYPOINT
 ```
 
 ### 8.5. Testes Permitidos Exclusivamente na Camada 3:

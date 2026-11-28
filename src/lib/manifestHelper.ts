@@ -54,7 +54,7 @@ export const MANIFESTO_ARTEFATOS_FASE1: ArtefatoFase1[] = [
     caminhoEspelho: 'docs/fase1/stream.js',
     destinoVps: 'src/routes/stream.js',
     sha256: MARCADOR_HASH_VERIFICADO,
-    sha256Esperado: 'bc1f5732b6289522591b46bf639b8079e133bda736264f63b9f3c1f96c1fb062',
+    sha256Esperado: '11509e03b67818a82bcd2476d3c78183582021e1d160341519ceffe0c00a041a',
     descricao:
       'Streaming dinâmico com HTTP Range 206, trava contra path traversal, autorização ampla (aluno/mentor-dono/admin), fallback restrito à aula 27 e guard READ_ONLY_TEST=true para porta 3334.',
     camada: 'Camada 2 (Leitura) & Camada 4 (Produção)',
