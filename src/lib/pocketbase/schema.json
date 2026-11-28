@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T00:35:08.058Z",
+  "generatedAt": "2026-11-28T01:04:39.512Z",
   "collections": [
     {
       "name": "users",
@@ -29,14 +29,19 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         },
         {
           "name": "stream_hash",
@@ -78,17 +83,24 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         }
       ],
-      "indexes": ["CREATE UNIQUE INDEX idx_oraculo_fase1_chave ON oraculo_fase1 (chave)"]
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_oraculo_fase1_chave ON oraculo_fase1 (chave)"
+      ]
     }
   ]
 }
