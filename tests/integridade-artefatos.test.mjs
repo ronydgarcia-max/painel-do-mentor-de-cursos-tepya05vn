@@ -63,13 +63,15 @@ function calcularHashes() {
 const HASH_STREAM_CANONICO = '46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1'
 
 // Hashes reais dos artefatos reeditados desde a auditoria de 2026-11-01
-// (calculados pelo oráculo 0013 sobre os bytes HTTP servidos pela prévia em
-// 2026-11-28, na mesma execução que confirmou a paridade docs/ ↔ public/docs/;
-// reconfirmados por node/crypto sobre os bytes do workspace — ver teste abaixo).
+// (calculados pelo oráculo 0014 sobre os bytes HTTP servidos pela prévia em
+// 2026-11-28, APÓS a correção do espelho público; a execução confirmou a
+// paridade docs/ ↔ public/docs/ e foi reconfirmada por node/crypto sobre os
+// bytes do workspace — ver teste abaixo. O valor aac6e4c0 do oráculo 0013 foi
+// medido sobre o espelho corrompido de 4.508 bytes e está obsoleto).
 const hashes_reescritos = {
   'REVISAO_FASE1.md': '65fdc3b819a6b3be50866649309019a4a35423bb816156b38eb0a8447b56774e',
   'TESTE_PRE_HOMOLOGACAO_VPS.md': '0ecbdf9c80ee8d0ea5ebae6c7102b8401aaba0d91141953f992027f8d982e4e3',
-  'testar-fase1-vps.sh': 'aac6e4c0bbf77a5f8e64ef13922978d2348bdfcca6b7ffe8084de31e319c329f',
+  'testar-fase1-vps.sh': '88da43f322a82377a61dd18f17ec03adbb2071f3efc1664cd6bbc60fc454e2cc',
 }
 
 test('SHA-256 real de cada artefato em docs/ e public/docs/ (paridade byte-a-byte)', () => {

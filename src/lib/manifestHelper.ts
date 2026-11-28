@@ -138,12 +138,13 @@ export const MANIFESTO_ARTEFATOS_FASE1: ArtefatoFase1[] = [
     caminhoEspelho: 'docs/operacoes/testar-fase1-vps.sh',
     destinoVps: 'docs/operacoes/testar-fase1-vps.sh',
     sha256: MARCADOR_HASH_VERIFICADO,
-    // Hash real calculado sobre os bytes do arquivo (oráculo 0013, 2026-11-28:
-    // SHA-256 do lado HTTP servido pela prévia, calibrado contra FIPS 180-4 e
-    // reconfirmado por node/crypto sobre os bytes do workspace após a correção
-    // do espelho público em public/docs/ no mesmo dia) — substitui os valores
-    // históricos 589accbb (oráculo 0012) e 44063fbc (auditoria 2026-11-01).
-    sha256Esperado: 'aac6e4c0bbf77a5f8e64ef13922978d2348bdfcca6b7ffe8084de31e319c329f',
+    // Hash real calculado sobre os bytes do arquivo (oráculo 0014, 2026-11-28:
+    // SHA-256 do lado HTTP servido pela prévia APÓS a correção do espelho
+    // público em public/docs/, calibrado contra FIPS 180-4 e reconfirmado por
+    // node/crypto sobre os bytes do workspace no mesmo dia) — substitui os
+    // valores aac6e4c0 (oráculo 0013, medido sobre o espelho corrompido de
+    // 4.508 bytes), 589accbb (oráculo 0012) e 44063fbc (auditoria 2026-11-01).
+    sha256Esperado: '88da43f322a82377a61dd18f17ec03adbb2071f3efc1664cd6bbc60fc454e2cc',
     descricao:
       'Script automatizado com 13 itens de teste com curl, 4 camadas (estatico, servidor, bateria, homologacao), guard READ_ONLY_TEST obrigatório e zero vazamento de tokens.',
     camada: 'Automação de Testes VPS',
