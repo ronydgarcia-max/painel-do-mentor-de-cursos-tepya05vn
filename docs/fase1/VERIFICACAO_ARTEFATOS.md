@@ -300,7 +300,7 @@ Abaixo apresenta-se o comparativo conceitual do que será modificado no reposit�
 -  )
 +  // Consulta dinâmica de metadados reais da aula
 +  const aulaQuery = await pool.query(
-+    'SELECT id, curso_id, video_type, video_path, video_url, titulo FROM aulas WHERE id = $1',
++    'SELECT id, curso_id, video_type, video_path, titulo FROM aulas WHERE id = $1',
 +    [aulaId]
 +  )
 +  // Autorização mista: Aluno Matriculado OU Mentor Dono OU Admin
