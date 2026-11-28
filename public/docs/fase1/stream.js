@@ -2,7 +2,8 @@
  * src/routes/stream.js - Substituto Oficial da Fase 1 (Cursos-API)
  *
  * Módulo de Streaming de Vídeo com suporte a HTTP Range (206 Partial Content),
- * consulta dinâmica de aulas no PostgreSQL, proteção estrita contra Path Traversal,
+ * consulta dinâmica de aulas no PostgreSQL (somente colunas reais — inclui video_path),
+ * proteção estrita contra Path Traversal,
  * liberação de autorização para Aluno Matriculado OU Mentor Proprietário OU Admin,
  * e fallback transparente para a Aula 27 caso video_path ainda não esteja no banco.
  *
@@ -134,7 +135,7 @@ router.get('/:aulaId', auth, async (req, res) => {
   try {
     // 1. Consulta dinâmica dos metadados da aula/etapa no banco
     const aulaQuery = await pool.query(
-      `SELECT id, curso_id, video_type, video_path, video_url, titulo 
+      `SELECT id, curso_id, video_type, video_path, titulo 
        FROM aulas 
        WHERE id = $1`,
       [aulaId],
