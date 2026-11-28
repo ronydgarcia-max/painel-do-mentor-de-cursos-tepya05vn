@@ -55,6 +55,14 @@ function calcularHashes() {
   return mapa
 }
 
+// Hashes reais dos 3 artefatos reeditados desde a auditoria de 2026-11-01
+// (calculados pelo oráculo 0012 sobre os bytes HTTP servidos pela prévia).
+const hashes_reescritos = {
+  'REVISAO_FASE1.md': '65fdc3b819a6b3be50866649309019a4a35423bb816156b38eb0a8447b56774e',
+  'TESTE_PRE_HOMOLOGACAO_VPS.md': 'ab662b08a9b11f8fce2238de6268a3fb307a8d3f331d79eb93ca363d4a3bdf76',
+  'testar-fase1-vps.sh': '589accbbf0edda8ab3a229b570a0c8f5351ba9da8c20e9c3c66ec4765786f6cd',
+}
+
 test('SHA-256 real de cada artefato em docs/ e public/docs/ (paridade byte-a-byte)', () => {
   const hashes = calcularHashes()
 
@@ -148,4 +156,28 @@ test('Manifesto VERIFICACAO_ARTEFATOS.md e tabela viva refletem os hashes reais 
     tabelaViva.includes(hashes['painel-mentor.html']),
     'Tabela viva deve registrar o hash real de painel-mentor.html',
   )
+})
+
+test('manifestHelper.ts não carrega mais hashes históricos obsoletos', () => {
+  const manifesto = readFileSync(resolve(RAIZ, 'src/lib/manifestHelper.ts'), 'utf8')
+  const obsoletos = ['e16ce258', '089bbab9', '44063fbc', '2be71f49', '6caf954f', 'bc1f5732']
+  for (const prefixo of obsoletos) {
+    assert.ok(
+      !manifesto.includes(prefixo),
+      `manifestHelper.ts ainda contém hash obsoleto ${prefixo}…`,
+    )
+  }
+
+  // Os três artefatos reeditados devem carregar o sha256Esperado REAL atual:
+  const esperados = {
+    'REVISAO_FASE1.md': hashes_reescritos['REVISAO_FASE1.md'],
+    'TESTE_PRE_HOMOLOGACAO_VPS.md': hashes_reescritos['TESTE_PRE_HOMOLOGACAO_VPS.md'],
+    'testar-fase1-vps.sh': hashes_reescritos['testar-fase1-vps.sh'],
+  }
+  for (const [nome, hash] of Object.entries(esperados)) {
+    assert.ok(
+      manifesto.includes(hash),
+      `manifestHelper.ts deve registrar o hash real atual de ${nome} (${hash})`,
+    )
+  }
 })

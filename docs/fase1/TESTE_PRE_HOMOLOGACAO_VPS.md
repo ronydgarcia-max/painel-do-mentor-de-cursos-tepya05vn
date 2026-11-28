@@ -27,7 +27,7 @@ Procedimento obrigatório antes de conferir hashes na VPS:
 
 1. Confirme na aba "Fase 1 — Entregáveis" da prévia que o commit exibido é o
    mais recente (stream.js `11509e03...041a`, testar-fase1-vps.sh
-   `44063fbc...1a23`).
+   `589accbb...f6cd`).
 2. Use o botão "Recalcular hashes" da própria página (Web Crypto) — ele busca
    os bytes reais servidos em `<origem>/docs/...` naquele instante.
 3. Só então baixe os artefatos na VPS e compare com `sha256sum`. Se divergir,

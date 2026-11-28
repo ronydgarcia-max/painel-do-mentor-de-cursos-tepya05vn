@@ -106,7 +106,10 @@ export const MANIFESTO_ARTEFATOS_FASE1: ArtefatoFase1[] = [
     caminhoEspelho: 'docs/fase1/REVISAO_FASE1.md',
     destinoVps: 'docs/fase1/REVISAO_FASE1.md',
     sha256: MARCADOR_HASH_VERIFICADO,
-    sha256Esperado: 'e16ce2583cfd7e123b09345bdb09f5403de3d94267a1ace66a1cb65901478666',
+    // Hash real calculado sobre os bytes do arquivo (oráculo 0012, 2026-11-28,
+    // sha256 FIPS 180-4 calibrada) — substitui o valor histórico da auditoria
+    // de 2026-11-01, calculado sobre bytes anteriores às reedições.
+    sha256Esperado: '65fdc3b819a6b3be50866649309019a4a35423bb816156b38eb0a8447b56774e',
     descricao:
       'Revisão ponto a ponto dos 27 itens de conformidade com veredito, evidências com arquivo e linha, eliminação de localStorage para sessionStorage e rotas reais.',
     camada: 'Auditoria de Conformidade (27 Pontos)',
@@ -119,7 +122,10 @@ export const MANIFESTO_ARTEFATOS_FASE1: ArtefatoFase1[] = [
     caminhoEspelho: 'docs/fase1/TESTE_PRE_HOMOLOGACAO_VPS.md',
     destinoVps: 'docs/fase1/TESTE_PRE_HOMOLOGACAO_VPS.md',
     sha256: MARCADOR_HASH_VERIFICADO,
-    sha256Esperado: '089bbab9d5e305d045d62637254e4443ee1f99c23949f57ebbf7fc63b2eb2ca9',
+    // Hash real calculado sobre os bytes do arquivo (oráculo 0012, 2026-11-28) —
+    // substitui o valor histórico da auditoria de 2026-11-01, calculado sobre
+    // bytes anteriores à reedição das 4 camadas/READ_ONLY_TEST.
+    sha256Esperado: 'ab662b08a9b11f8fce2238de6268a3fb307a8d3f331d79eb93ca363d4a3bdf76',
     descricao:
       'Guia do caminho seguro não invasivo: isolamento em /tmp, as 4 camadas de validação, guard READ_ONLY_TEST=true obrigatório na porta 3334 e ambiente de escrita separado via backup 20261031_195147.',
     camada: 'Manual de Homologação Não Invasiva',
@@ -132,7 +138,10 @@ export const MANIFESTO_ARTEFATOS_FASE1: ArtefatoFase1[] = [
     caminhoEspelho: 'docs/operacoes/testar-fase1-vps.sh',
     destinoVps: 'docs/operacoes/testar-fase1-vps.sh',
     sha256: MARCADOR_HASH_VERIFICADO,
-    sha256Esperado: '44063fbc1735a29be6058f9fc2994086ad377f0a8f81e370a2f4da898e4f1a23',
+    // Hash real calculado sobre os bytes do arquivo (oráculo 0012, 2026-11-28) —
+    // substitui o valor histórico da auditoria de 2026-11-01, calculado sobre
+    // bytes anteriores à inclusão do env do EasyPanel e do hash do stream.js.
+    sha256Esperado: '589accbbf0edda8ab3a229b570a0c8f5351ba9da8c20e9c3c66ec4765786f6cd',
     descricao:
       'Script automatizado com 13 itens de teste com curl, 4 camadas (estatico, servidor, bateria, homologacao), guard READ_ONLY_TEST obrigatório e zero vazamento de tokens.',
     camada: 'Automação de Testes VPS',
