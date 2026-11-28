@@ -33,13 +33,15 @@ const HASHES_VPS = {
 
 const ARTEFATOS = [
   ['docs/fase1/stream.js', 'stream.js'],
-  ['docs/fase1/painel-mentor.html', 'painel-mentor.html'],
+  ['docs/fase1/NOVO_PAINEL/painel-mentor.html', 'painel-mentor.html'],
   ['docs/fase1/INTEGRACAO_FASE1.md', 'INTEGRACAO_FASE1.md'],
   ['docs/fase1/PROPOSTA_PROVAS.md', 'PROPOSTA_PROVAS.md'],
   ['docs/fase1/REVISAO_FASE1.md', 'REVISAO_FASE1.md'],
   ['docs/fase1/TESTE_PRE_HOMOLOGACAO_VPS.md', 'TESTE_PRE_HOMOLOGACAO_VPS.md'],
+  ['docs/fase1/VERIFICACAO_ARTEFATOS.md', 'VERIFICACAO_ARTEFATOS.md'],
   ['docs/operacoes/testar-fase1-vps.sh', 'testar-fase1-vps.sh'],
   ['docs/operacoes/aplicar-fase1-vps.sh', 'aplicar-fase1-vps.sh'],
+  ['docs/operacoes/instalar-fase1.sh', 'instalar-fase1.sh'],
 ]
 
 function sha256Arquivo(caminhoRelativo) {
@@ -57,10 +59,17 @@ function calcularHashes() {
 
 // Hashes reais dos 3 artefatos reeditados desde a auditoria de 2026-11-01
 // (calculados pelo oráculo 0012 sobre os bytes HTTP servidos pela prévia).
+// Hash canônico do stream.js (VPS + oráculo FIPS, 2026-11-28):
+const HASH_STREAM_CANONICO = '46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1'
+
+// Hashes reais dos artefatos reeditados desde a auditoria de 2026-11-01
+// (calculados pelo oráculo 0013 sobre os bytes HTTP servidos pela prévia em
+// 2026-11-28, na mesma execução que confirmou a paridade docs/ ↔ public/docs/;
+// reconfirmados por node/crypto sobre os bytes do workspace — ver teste abaixo).
 const hashes_reescritos = {
   'REVISAO_FASE1.md': '65fdc3b819a6b3be50866649309019a4a35423bb816156b38eb0a8447b56774e',
-  'TESTE_PRE_HOMOLOGACAO_VPS.md': 'ab662b08a9b11f8fce2238de6268a3fb307a8d3f331d79eb93ca363d4a3bdf76',
-  'testar-fase1-vps.sh': '589accbbf0edda8ab3a229b570a0c8f5351ba9da8c20e9c3c66ec4765786f6cd',
+  'TESTE_PRE_HOMOLOGACAO_VPS.md': '0ecbdf9c80ee8d0ea5ebae6c7102b8401aaba0d91141953f992027f8d982e4e3',
+  'testar-fase1-vps.sh': 'aac6e4c0bbf77a5f8e64ef13922978d2348bdfcca6b7ffe8084de31e319c329f',
 }
 
 test('SHA-256 real de cada artefato em docs/ e public/docs/ (paridade byte-a-byte)', () => {
@@ -143,8 +152,8 @@ test('Manifesto VERIFICACAO_ARTEFATOS.md e tabela viva refletem os hashes reais 
 
   const scriptTeste = readFileSync(resolve(RAIZ, 'docs/operacoes/testar-fase1-vps.sh'), 'utf8')
   assert.ok(
-    scriptTeste.includes(hashes['stream.js']),
-    `Hash embutido em testar-fase1-vps.sh deve ser o hash real de stream.js (${hashes['stream.js']})`,
+    scriptTeste.includes(HASH_STREAM_CANONICO),
+    `Hash embutido em testar-fase1-vps.sh deve ser o hash canônico de stream.js (${HASH_STREAM_CANONICO})`,
   )
 
   const tabelaViva = readFileSync(resolve(RAIZ, 'src/lib/tabelaHashesReais.ts'), 'utf8')
@@ -160,7 +169,7 @@ test('Manifesto VERIFICACAO_ARTEFATOS.md e tabela viva refletem os hashes reais 
 
 test('manifestHelper.ts não carrega mais hashes históricos obsoletos', () => {
   const manifesto = readFileSync(resolve(RAIZ, 'src/lib/manifestHelper.ts'), 'utf8')
-  const obsoletos = ['e16ce258', '089bbab9', '44063fbc', '2be71f49', '6caf954f', 'bc1f5732']
+  const obsoletos = ['e16ce258', '089bbab9', '44063fbc', '2be71f49', '6caf954f', 'bc1f5732', '589accbb']
   for (const prefixo of obsoletos) {
     assert.ok(
       !manifesto.includes(prefixo),
@@ -168,7 +177,7 @@ test('manifestHelper.ts não carrega mais hashes históricos obsoletos', () => {
     )
   }
 
-  // Os três artefatos reeditados devem carregar o sha256Esperado REAL atual:
+  // Os artefatos reeditados devem carregar o sha256Esperado REAL atual:
   const esperados = {
     'REVISAO_FASE1.md': hashes_reescritos['REVISAO_FASE1.md'],
     'TESTE_PRE_HOMOLOGACAO_VPS.md': hashes_reescritos['TESTE_PRE_HOMOLOGACAO_VPS.md'],

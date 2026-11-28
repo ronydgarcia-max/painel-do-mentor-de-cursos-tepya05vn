@@ -138,10 +138,12 @@ export const MANIFESTO_ARTEFATOS_FASE1: ArtefatoFase1[] = [
     caminhoEspelho: 'docs/operacoes/testar-fase1-vps.sh',
     destinoVps: 'docs/operacoes/testar-fase1-vps.sh',
     sha256: MARCADOR_HASH_VERIFICADO,
-    // Hash real calculado sobre os bytes do arquivo (oráculo 0012, 2026-11-28) —
-    // substitui o valor histórico da auditoria de 2026-11-01, calculado sobre
-    // bytes anteriores à inclusão do env do EasyPanel e do hash do stream.js.
-    sha256Esperado: '589accbbf0edda8ab3a229b570a0c8f5351ba9da8c20e9c3c66ec4765786f6cd',
+    // Hash real calculado sobre os bytes do arquivo (oráculo 0013, 2026-11-28:
+    // SHA-256 do lado HTTP servido pela prévia, calibrado contra FIPS 180-4 e
+    // reconfirmado por node/crypto sobre os bytes do workspace após a correção
+    // do espelho público em public/docs/ no mesmo dia) — substitui os valores
+    // históricos 589accbb (oráculo 0012) e 44063fbc (auditoria 2026-11-01).
+    sha256Esperado: 'aac6e4c0bbf77a5f8e64ef13922978d2348bdfcca6b7ffe8084de31e319c329f',
     descricao:
       'Script automatizado com 13 itens de teste com curl, 4 camadas (estatico, servidor, bateria, homologacao), guard READ_ONLY_TEST obrigatório e zero vazamento de tokens.',
     camada: 'Automação de Testes VPS',

@@ -2,7 +2,7 @@
 
 **Projeto:** Plataforma Cursos (Cursos-API / Painel do Mentor)  
 **Documento:** `docs/fase1/VERIFICACAO_ARTEFATOS.md`  
-**Data da Auditoria:** 2026-11-01 (Revisão Final Pré-Homologação) — **Atualizado em 2026-11-03 (novo mecanismo de verificação dupla)**  
+**Data da Auditoria:** 2026-11-01 (Revisão Final Pré-Homologação) — **Atualizado em 2026-11-03 (novo mecanismo de verificação dupla) e em 2026-11-28 (correção do espelho público + hashes reais recalculados por node/crypto nos bytes do workspace)**  
 **Ambiente:** Workspace GoSkip (Isolado da VPS)  
 **Branch Oficial no GitHub:** `correcao-fluxo-cursos`  
 **Commit Base no Repositório Real:** `47aa7b1`  
@@ -113,11 +113,15 @@ Este documento e `TESTE_PRE_HOMOLOGACAO_VPS.md` já registram o hash real
 `46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1` (canônico,
 calculado por oráculo FIPS validado sobre os bytes HTTP do stream.js servido)
 para `docs/fase1/stream.js`, e
-`589accbbf0edda8ab3a229b570a0c8f5351ba9da8c20e9c3c66ec4765786f6cd` para
+`aac6e4c0bbf77a5f8e64ef13922978d2348bdfcca6b7ffe8084de31e319c329f` para
 `docs/operacoes/testar-fase1-vps.sh` (hash recalculado em 2026-11-28 pelo
-oráculo 0012 sobre os bytes HTTP servidos pela prévia, com $security.sha256
-calibrada contra vetores oficiais FIPS 180-4; hashes de 2ª ordem dos três
-documentos reeditados registrados na seção 1 abaixo). Os valores antigos
+oráculo 0013 sobre os bytes HTTP servidos pela prévia — na MESMA execução que
+confirmou a paridade byte-exata dos 10 pares docs/ ↔ public/docs/ após a
+correção do espelho público corrompido, com $security.sha256 calibrada contra
+vetores oficiais FIPS 180-4 e reconfirmada por node/crypto sobre os bytes do
+workspace). O valor histórico `44063fbc...` (auditoria 2026-11-01) e o valor
+intermediário `589accbb...` (oráculo 0012) estão obsoletos.
+Os valores antigos
 `b634d9db` (stream.js) e os históricos de 2026-11-01 estão obsoletos e NÃO
 devem ser restaurados.
 
@@ -135,7 +139,7 @@ b9c3c701fd9e2e5bc51b619366b79c0223372fbff854a04aacd3c3f6f34d11d8  docs/fase1/NOV
 16dfff6134df7caeeace571f004299fde6b27b3aebf0c2cd1772a1c04a011241  docs/fase1/PROPOSTA_PROVAS.md
 65fdc3b819a6b3be50866649309019a4a35423bb816156b38eb0a8447b56774e  docs/fase1/REVISAO_FASE1.md
 ab662b08a9b11f8fce2238de6268a3fb307a8d3f331d79eb93ca363d4a3bdf76  docs/fase1/TESTE_PRE_HOMOLOGACAO_VPS.md
-589accbbf0edda8ab3a229b570a0c8f5351ba9da8c20e9c3c66ec4765786f6cd  docs/operacoes/testar-fase1-vps.sh
+aac6e4c0bbf77a5f8e64ef13922978d2348bdfcca6b7ffe8084de31e319c329f  docs/operacoes/testar-fase1-vps.sh
 b08abe53ac5d36a5e7f7e67b34a5e8a92541f4353c5107de1898bebb1f591193  docs/operacoes/aplicar-fase1-vps.sh
 ──────────────────────────────────────────────────────────────────────────────────────────────────
 Hashes do próprio instalador (docs/operacoes/instalar-fase1.sh), de
