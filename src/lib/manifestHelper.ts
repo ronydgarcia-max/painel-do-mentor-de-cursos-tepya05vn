@@ -67,7 +67,7 @@ export const MANIFESTO_ARTEFATOS_FASE1: ArtefatoFase1[] = [
     caminhoEspelho: 'docs/fase1/NOVO_PAINEL/painel-mentor.html',
     destinoVps: 'src/static/painel-mentor.html',
     sha256: MARCADOR_HASH_VERIFICADO,
-    sha256Esperado: 'b9c3c701fd9e2e5bc51b619366b79c0223372fbff854a04aacd3c3f6f34d11d8',
+    sha256Esperado: 'cb3d1007e0ef3c25ccfa0d0facead72de02491afb0a7cd00d1b758d3366a0100',
     descricao:
       'Arquivo estático autônomo com player 16:9, matriz curricular lateral, suporte aos 4 formatos de vídeo e tratamento seguro de token em query string (validação JWT + replaceState + sessionStorage exclusivo).',
     camada: 'Camada 1 (Estático) & Camada 4 (Produção)',

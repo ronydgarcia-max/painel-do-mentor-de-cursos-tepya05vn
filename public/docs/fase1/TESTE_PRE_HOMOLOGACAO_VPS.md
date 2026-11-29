@@ -169,7 +169,7 @@ sha256sum /tmp/fase1_candidatos/src/routes/stream.js
 # Esperado: 46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1
 
 sha256sum /tmp/fase1_candidatos/src/static/painel-mentor.html
-# Esperado: b9c3c701fd9e2e5bc51b619366b79c0223372fbff854a04aacd3c3f6f34d11d8
+# Esperado: cb3d1007e0ef3c25ccfa0d0facead72de02491afb0a7cd00d1b758d3366a0100
 ```
 
 ### Passo A2 — Checagem Sintática no Node.js (`node --check`)

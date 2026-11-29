@@ -28,7 +28,7 @@ LOG_FILE="/tmp/fase1_teste_server.log"
 # Hashes SHA-256 oficiais do manifesto docs/fase1/VERIFICACAO_ARTEFATOS.md
 # (atualizado para refletir o stream.js com guard READ_ONLY_TEST)
 HASH_ESPERADO_STREAM="46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1"
-HASH_ESPERADO_PAINEL="b9c3c701fd9e2e5bc51b619366b79c0223372fbff854a04aacd3c3f6f34d11d8"
+HASH_ESPERADO_PAINEL="cb3d1007e0ef3c25ccfa0d0facead72de02491afb0a7cd00d1b758d3366a0100"
 
 # Cores para exibição amigável
 CLR_RESET="\033[0m"
