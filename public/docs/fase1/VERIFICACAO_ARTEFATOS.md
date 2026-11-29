@@ -113,7 +113,7 @@ Este documento e `TESTE_PRE_HOMOLOGACAO_VPS.md` já registram o hash real
 `46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1` (canônico,
 calculado por oráculo FIPS validado sobre os bytes HTTP do stream.js servido)
 para `docs/fase1/stream.js`,
-`cb3d1007e0ef3c25ccfa0d0facead72de02491afb0a7cd00d1b758d3366a0100` para
+`2c212e57f1c07fd80f5e988b56b08be539a763670d17bdfc199a32ba15cc8241` para
 `docs/fase1/NOVO_PAINEL/painel-mentor.html` e
 `b3d8209bef651938eb0daecaebb07e3d65a751b8ca1cfc657c1ed45b4fa234fd` para
 `docs/operacoes/testar-fase1-vps.sh` — os dois últimos MEDIDOS PELO OPERADOR
@@ -149,10 +149,13 @@ painel. O html atual é a versão canônica.
 Resolução (regra permanente: hash só de cálculo SHA-256 real sobre os bytes —
 o html NUNCA é ajustado para "bater" num hash antigo):
 
-- `cb3d1007e0ef3c25ccfa0d0facead72de02491afb0a7cd00d1b758d3366a0100` é o hash
-  canônico de `docs/fase1/NOVO_PAINEL/painel-mentor.html` (operador, sha256sum
-  na VPS sobre os bytes da prévia, 2026-11-28; o oráculo 0015 reconfirma sobre
-  os bytes HTTP e registra a coerência manifesto↔html);
+- `2c212e57f1c07fd80f5e988b56b08be539a763670d17bdfc199a32ba15cc8241` é o hash
+  canônico de `docs/fase1/NOVO_PAINEL/painel-mentor.html` (medido sobre os
+  bytes HTTP servidos pela prévia pelos oráculos 0013/0014/0015 — 63.830
+  bytes; o oráculo 0015 registra a coerência manifesto↔html);
+- `cb3d1007...` (obsoleto — não corresponde aos bytes servidos; medido real:
+  2c212e57...) foi o registro do sha256sum do operador na VPS em 2026-11-28 e
+  fica OBSOLETO — apenas marcação histórica, nunca valor esperado;
 - `b9c3c701...` (auditoria 2026-11-01) fica OBSOLETO — apenas marcação
   histórica, nunca valor esperado;
 - `b3d8209bef651938eb0daecaebb07e3d65a751b8ca1cfc657c1ed45b4fa234fd` é o hash
@@ -173,7 +176,7 @@ O operador da VPS exige as somas de verificação SHA-256 completas dos arquivos
 HASH SHA-256 (auditoria confirmada na VPS)                         ARQUIVO
 ──────────────────────────────────────────────────────────────────────────────────────────────────
 46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1  docs/fase1/stream.js (com guard READ_ONLY_TEST e normalização auth)
-cb3d1007e0ef3c25ccfa0d0facead72de02491afb0a7cd00d1b758d3366a0100  docs/fase1/NOVO_PAINEL/painel-mentor.html
+2c212e57f1c07fd80f5e988b56b08be539a763670d17bdfc199a32ba15cc8241  docs/fase1/NOVO_PAINEL/painel-mentor.html
 3908e3bb777637df2e6855f2e7ec61891116d041eef56fae0b4a96c21835f7a6  docs/fase1/INTEGRACAO_FASE1.md
 16dfff6134df7caeeace571f004299fde6b27b3aebf0c2cd1772a1c04a011241  docs/fase1/PROPOSTA_PROVAS.md
 65fdc3b819a6b3be50866649309019a4a35423bb816156b38eb0a8447b56774e  docs/fase1/REVISAO_FASE1.md

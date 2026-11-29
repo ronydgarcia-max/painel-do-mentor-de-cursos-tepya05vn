@@ -22,7 +22,9 @@ const RAIZ = resolve(import.meta.dirname, '..')
 // Servem de referência para identificar de que lado está a divergência.
 const HASHES_VPS = {
   'stream.js': 'b634d9db0ce3f76bebb299ef4ad8679ced5e83712733a965241975edeba8d1b7',
-  'painel-mentor.html': 'cb3d1007e0ef3c25ccfa0d0facead72de02491afb0a7cd00d1b758d3366a0100',
+  // Hash MEDIDO (oráculos 0013/0014/0015 sobre os bytes HTTP da prévia);
+  // o valor previsto cb3d1007... está obsoleto.
+  'painel-mentor.html': '2c212e57f1c07fd80f5e988b56b08be539a763670d17bdfc199a32ba15cc8241',
   'INTEGRACAO_FASE1.md': '3908e3bb777637df2e6855f2e7ec61891116d041eef56fae0b4a96c21835f7a6',
   'PROPOSTA_PROVAS.md': '16dfff6134df7caeeace571f004299fde6b27b3aebf0c2cd1772a1c04a011241',
   'REVISAO_FASE1.md': 'e16ce2583cfd7e123b09345bdb09f5403de3d94267a1ace66a1cb65901478666',

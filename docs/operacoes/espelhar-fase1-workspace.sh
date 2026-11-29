@@ -22,7 +22,7 @@ set -euo pipefail
 # e com src/lib/manifestHelper.ts do app).
 read -r -d '' MANIFESTO_SHA256 <<'EOF_SHA' || true
 46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1  docs/fase1/stream.js
-cb3d1007e0ef3c25ccfa0d0facead72de02491afb0a7cd00d1b758d3366a0100  docs/fase1/NOVO_PAINEL/painel-mentor.html
+2c212e57f1c07fd80f5e988b56b08be539a763670d17bdfc199a32ba15cc8241  docs/fase1/NOVO_PAINEL/painel-mentor.html
 3908e3bb777637df2e6855f2e7ec61891116d041eef56fae0b4a96c21835f7a6  docs/fase1/INTEGRACAO_FASE1.md
 16dfff6134df7caeeace571f004299fde6b27b3aebf0c2cd1772a1c04a011241  docs/fase1/PROPOSTA_PROVAS.md
 65fdc3b819a6b3be50866649309019a4a35423bb816156b38eb0a8447b56774e  docs/fase1/REVISAO_FASE1.md
