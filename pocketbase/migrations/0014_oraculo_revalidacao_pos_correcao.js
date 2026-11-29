@@ -58,7 +58,8 @@ migrate(
     ]
     const HASH_STREAM_CANONICO = '46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1'
     // Hash de referência do testar-fase1-vps.sh validado pelo oráculo 0013 (v0.0.44)
-    const HASH_TESTAR_SCRIPT_0013 = 'aac6e4c0bbf77a5f8e64ef13922978d2348bdfcca6b7ffe8084de31e319c329f'
+    const HASH_TESTAR_SCRIPT_0013 =
+      'aac6e4c0bbf77a5f8e64ef13922978d2348bdfcca6b7ffe8084de31e319c329f'
 
     let col
     try {

@@ -2,7 +2,7 @@
 
 **Projeto:** Plataforma Cursos (Cursos-API / Painel do Mentor)  
 **Documento:** `docs/fase1/VERIFICACAO_ARTEFATOS.md`  
-**Data da Auditoria:** 2026-11-01 (Revisão Final Pré-Homologação) — **Atualizado em 2026-11-03 (novo mecanismo de verificação dupla) e em 2026-11-28 (correção do espelho público + hashes reais recalculados por node/crypto nos bytes do workspace)**  
+**Data da Auditoria:** 2026-11-01 (Revisão Final Pré-Homologação) — **Atualizado em 2026-11-03 (novo mecanismo de verificação dupla), em 2026-11-28 (correção do espelho público + hashes reais recalculados por node/crypto nos bytes do workspace) e em 2026-11-28/noite (coerência do par painel-mentor.html ↔ manifesto, oráculo 0015 — seção 0.3)**  
 **Ambiente:** Workspace GoSkip (Isolado da VPS)  
 **Branch Oficial no GitHub:** `correcao-fluxo-cursos`  
 **Commit Base no Repositório Real:** `47aa7b1`  
@@ -112,35 +112,73 @@ Procedimento obrigatório antes de conferir hashes na VPS:
 Este documento e `TESTE_PRE_HOMOLOGACAO_VPS.md` já registram o hash real
 `46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1` (canônico,
 calculado por oráculo FIPS validado sobre os bytes HTTP do stream.js servido)
-para `docs/fase1/stream.js`, e
-`88da43f322a82377a61dd18f17ec03adbb2071f3efc1664cd6bbc60fc454e2cc` para
-`docs/operacoes/testar-fase1-vps.sh` (hash recalculado em 2026-11-28 pelo
-oráculo 0014 sobre os bytes HTTP servidos pela prévia pós-correção do espelho
-público — na MESMA execução que confirmou a paridade byte-exata dos 10 pares
-docs/ ↔ public/docs/, com $security.sha256 calibrada contra vetores oficiais
-FIPS 180-4 e reconfirmada por node/crypto sobre os bytes do workspace). Os
-valores `44063fbc...` (auditoria 2026-11-01), `589accbb...` (oráculo 0012) e
-`aac6e4c0...` (oráculo 0013, medido sobre o espelho corrompido de 4.508 bytes)
-estão obsoletos.
+para `docs/fase1/stream.js`,
+`cb3d1007e0ef3c25ccfa0d0facead72de02491afb0a7cd00d1b758d3366a0100` para
+`docs/fase1/NOVO_PAINEL/painel-mentor.html` e
+`b3d8209bef651938eb0daecaebb07e3d65a751b8ca1cfc657c1ed45b4fa234fd` para
+`docs/operacoes/testar-fase1-vps.sh` — os dois últimos MEDIDOS PELO OPERADOR
+com sha256sum na VPS (2026-11-28, sobre os bytes baixados da prévia; ver
+seção 0.3). Os valores `44063fbc...` (auditoria 2026-11-01), `589accbb...`
+(oráculo 0012), `aac6e4c0...` (oráculo 0013, medido sobre o espelho corrompido
+de 4.508 bytes), `88da43f3...` (oráculo 0014) e `b9c3c701...` (painel,
+auditoria 2026-11-01) estão obsoletos.
 Os valores antigos
 `b634d9db` (stream.js) e os históricos de 2026-11-01 estão obsoletos e NÃO
 devem ser restaurados.
 
+## 0.3. COERÊNCIA INTERNA DO PAR painel-mentor.html ↔ MANIFESTO (2026-11-28, ORÁCULO 0015)
+
+Sintoma: o `testar-fase1-vps.sh` (Camada 1) falhou no passo 1/5 para
+painel-mentor.html — o manifesto esperava `b9c3c701...` enquanto o hash real
+do arquivo baixado da prévia mediu `cb3d1007...` (sha256sum do operador na
+VPS). O operador baixou o manifesto da prévia e reexecutou: mesmo erro,
+provando que o par html ↔ manifesto estava dessincronizado DENTRO da prévia
+servida.
+
+Diagnóstico com evidência: as duas cópias do workspace
+(`docs/fase1/NOVO_PAINEL/painel-mentor.html` e
+`public/docs/fase1/NOVO_PAINEL/painel-mentor.html`) são idênticas entre si e
+correspondem aos bytes servidos (paridade byte-exata dos 10 pares confirmada
+pelos oráculos 0013/0014 sobre os bytes HTTP). O html NÃO foi alterado sem
+intenção: é a versão do mock do player aprovado (player à esquerda, matriz
+curricular à direita, progresso %, aula destacada, navegação, materiais,
+quiz). Quem ficou desatualizado foi o MANIFESTO: `b9c3c701...` é o registro da
+auditoria de 2026-11-01, calculado sobre bytes anteriores às reedições do
+painel. O html atual é a versão canônica.
+
+Resolução (regra permanente: hash só de cálculo SHA-256 real sobre os bytes —
+o html NUNCA é ajustado para "bater" num hash antigo):
+
+- `cb3d1007e0ef3c25ccfa0d0facead72de02491afb0a7cd00d1b758d3366a0100` é o hash
+  canônico de `docs/fase1/NOVO_PAINEL/painel-mentor.html` (operador, sha256sum
+  na VPS sobre os bytes da prévia, 2026-11-28; o oráculo 0015 reconfirma sobre
+  os bytes HTTP e registra a coerência manifesto↔html);
+- `b9c3c701...` (auditoria 2026-11-01) fica OBSOLETO — apenas marcação
+  histórica, nunca valor esperado;
+- `b3d8209bef651938eb0daecaebb07e3d65a751b8ca1cfc657c1ed45b4fa234fd` é o hash
+  canônico de `docs/operacoes/testar-fase1-vps.sh` (operador, sha256sum na
+  VPS, 2026-11-28); `88da43f3...` (oráculo 0014) fica obsoleto;
+- `HASH_ESPERADO_PAINEL` no `testar-fase1-vps.sh`, `sha256Esperado` do painel
+  em `src/lib/manifestHelper.ts` e a tabela da seção 1 abaixo foram atualizados
+  para os valores reais; o espelho `public/docs/` foi reespelhado byte-exato.
+
+---
+
 ## 1. MANIFESTO CRIPTOGRÁFICO SHA-256 DOS ARTEFATOS DA FASE 1 (REGISTRO DA AUDITORIA 2026-11-01)
 
-O operador da VPS exige as somas de verificação SHA-256 completas dos arquivos oficiais da Fase 1 antes de qualquer transferência ou homologação na VPS. Os valores abaixo foram registrados na auditoria de 2026-11-01 e são mantidos como referência histórica; a verificação VIVA é a dupla da seção 0.1 (VPS × navegador), executada a cada instalação:
+O operador da VPS exige as somas de verificação SHA-256 completas dos arquivos oficiais da Fase 1 antes de qualquer transferência ou homologação na VPS. Os valores abaixo foram registrados na auditoria de 2026-11-01 e são mantidos como referência; a verificação VIVA é a dupla da seção 0.1 (VPS × navegador), executada a cada instalação. As linhas de painel-mentor.html e testar-fase1-vps.sh foram ATUALIZADAS em 2026-11-28 com os hashes reais medidos sobre os bytes atuais (seção 0.3):
 
 ```
 ──────────────────────────────────────────────────────────────────────────────────────────────────
 HASH SHA-256 (auditoria confirmada na VPS)                         ARQUIVO
 ──────────────────────────────────────────────────────────────────────────────────────────────────
 46a9662d5d66b3c09ab9d33eb14aae2f600c62766d4dbbe6f6d6f9d7da7455f1  docs/fase1/stream.js (com guard READ_ONLY_TEST e normalização auth)
-b9c3c701fd9e2e5bc51b619366b79c0223372fbff854a04aacd3c3f6f34d11d8  docs/fase1/NOVO_PAINEL/painel-mentor.html
+cb3d1007e0ef3c25ccfa0d0facead72de02491afb0a7cd00d1b758d3366a0100  docs/fase1/NOVO_PAINEL/painel-mentor.html
 3908e3bb777637df2e6855f2e7ec61891116d041eef56fae0b4a96c21835f7a6  docs/fase1/INTEGRACAO_FASE1.md
 16dfff6134df7caeeace571f004299fde6b27b3aebf0c2cd1772a1c04a011241  docs/fase1/PROPOSTA_PROVAS.md
 65fdc3b819a6b3be50866649309019a4a35423bb816156b38eb0a8447b56774e  docs/fase1/REVISAO_FASE1.md
 ab662b08a9b11f8fce2238de6268a3fb307a8d3f331d79eb93ca363d4a3bdf76  docs/fase1/TESTE_PRE_HOMOLOGACAO_VPS.md
-88da43f322a82377a61dd18f17ec03adbb2071f3efc1664cd6bbc60fc454e2cc  docs/operacoes/testar-fase1-vps.sh
+b3d8209bef651938eb0daecaebb07e3d65a751b8ca1cfc657c1ed45b4fa234fd  docs/operacoes/testar-fase1-vps.sh
 b08abe53ac5d36a5e7f7e67b34a5e8a92541f4353c5107de1898bebb1f591193  docs/operacoes/aplicar-fase1-vps.sh
 ──────────────────────────────────────────────────────────────────────────────────────────────────
 Hashes do próprio instalador (docs/operacoes/instalar-fase1.sh), de
